@@ -8,8 +8,10 @@ module Courrier
     class Buttondown < Base
       ENDPOINT_URL = "https://api.buttondown.email/v1/subscribers"
 
+      API_VERSION = "2024-08-01"
+
       def create(email)
-        request(:post, ENDPOINT_URL, {"email" => email})
+        request(:post, ENDPOINT_URL, {"email_address" => email}, {"X-API-Version" => API_VERSION})
       end
 
       def destroy(email)
