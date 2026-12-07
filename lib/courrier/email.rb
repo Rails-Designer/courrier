@@ -39,7 +39,10 @@ module Courrier
       attr_writer :queue_options, :headers
 
       def headers(**options)
-        options.empty? ? (@headers ||= {}) : @headers = options
+        return @headers = options unless options.empty?
+        return @headers if @headers
+
+        superclass.respond_to?(:headers) ? superclass.headers : {}
       end
 
       def enqueue(**options)
