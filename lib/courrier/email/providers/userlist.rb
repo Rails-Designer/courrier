@@ -36,7 +36,7 @@ module Courrier
         end
 
         def provider_options
-          {"theme" => nil}.merge(@provider_options)
+          {"theme" => nil}.merge(@provider_options.to_h.transform_keys(&:to_s))
         end
 
         def multipart_document
