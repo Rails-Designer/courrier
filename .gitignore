@@ -6,3 +6,7 @@
 /pkg/
 /spec/reports/
 /tmp/
+
+# Ignore local dev environment overrides
+mise.local.toml
+.devcontainer/devcontainer.local.json
