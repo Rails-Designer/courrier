@@ -101,4 +101,13 @@ class Courrier::EmailConfigurationTest < Minitest::Test
     end
   end
 
+  def test_headers_are_inherited_from_parent_class
+    parent = Class.new(Courrier::Email) { headers x_mailer: "Courrier" }
+    child = Class.new(parent)
+    overriding_child = Class.new(parent) { headers x_campaign: "launch" }
+
+    assert_equal({x_mailer: "Courrier"}, child.headers)
+    assert_equal({x_campaign: "launch"}, overriding_child.headers)
+    assert_equal({}, Class.new(Courrier::Email).headers)
+  end
 end
