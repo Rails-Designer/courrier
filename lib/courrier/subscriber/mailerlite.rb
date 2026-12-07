@@ -13,7 +13,10 @@ module Courrier
       end
 
       def destroy(email)
-        request(:delete, "#{ENDPOINT_URL}/#{URI.encode_www_form_component(email)}")
+        destroy_request = request(:get, "#{ENDPOINT_URL}/#{URI.encode_www_form_component(email)}")
+        return destroy_request unless destroy_request.success?
+
+        request(:delete, "#{ENDPOINT_URL}/#{destroy_request.data.dig("data", "id")}")
       end
 
       private
