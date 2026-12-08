@@ -502,7 +502,7 @@ end
 - [Beehiiv](https://www.beehiiv.com/) - requires `publication_id`
 - [Brevo](https://www.brevo.com/) - accepts optional `list_ids`
 - [Buttondown](https://buttondown.com)
-- [Kit](https://kit.com/) (formerly ConvertKit) - requires `form_id`
+- [Kit](https://kit.com/) (formerly ConvertKit) - requires `form_id`, accepts optional `api_secret` (used to unsubscribe, defaults to `api_key`)
 - [Loops](https://loops.so/)
 - [Mailchimp](https://mailchimp.com/) - requires `dc` and `list_id`
 - [MailerLite](https://www.mailerlite.com/)
