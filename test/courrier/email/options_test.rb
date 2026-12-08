@@ -30,6 +30,34 @@ class Courrier::Email::OptionsTest < Minitest::Test
     assert_equal "refund code \\1 (\\ and \\& too)\n--", options.text
   end
 
+  def test_auto_generate_text_preserves_explicit_text_without_html
+    options = build_options(
+      text: "Hello",
+      auto_generate_text: true
+    )
+
+    assert_equal "Hello", options.text
+  end
+
+  def test_auto_generate_text_preserves_explicit_text_with_html
+    options = build_options(
+      html: "<p>From HTML</p>",
+      text: "Explicit text",
+      auto_generate_text: true
+    )
+
+    assert_equal "Explicit text", options.text
+  end
+
+  def test_auto_generate_text_generates_text_from_html_when_text_is_empty
+    options = build_options(
+      html: "<p>From HTML</p>",
+      auto_generate_text: true
+    )
+
+    assert_equal "From HTML", options.text
+  end
+
   private
 
   def build_options(**overrides)
