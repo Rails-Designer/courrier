@@ -61,7 +61,7 @@ module Courrier
       end
 
       def transformed_text
-        return Courrier::Email::Transformer.new(@html).to_text if @auto_generate_text
+        return Courrier::Email::Transformer.new(@html).to_text if @auto_generate_text && @text.empty?
 
         @text
       end
