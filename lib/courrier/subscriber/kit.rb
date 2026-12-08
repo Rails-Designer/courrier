@@ -19,7 +19,7 @@ module Courrier
 
       def destroy(email)
         request(:put, "https://api.convertkit.com/v3/unsubscribe", {
-          "api_secret" => @api_key,
+          "api_secret" => Courrier.configuration.subscriber[:api_secret] || @api_key,
           "email" => email
         })
       end
