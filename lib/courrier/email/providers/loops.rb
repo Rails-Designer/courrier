@@ -10,7 +10,7 @@ module Courrier
 
         def body
           {
-            "email" => @options.to,
+            "email" => recipient_email,
             "transactionalId" => @provider_options.transactional_id || raise(Courrier::ArgumentError, "Loops requires a `transactionalId`"),
             "dataVariables" => data_variables
           }.compact
@@ -22,6 +22,11 @@ module Courrier
           {
             "Authorization" => "Bearer #{@api_key}"
           }
+        end
+
+        # Loops takes a bare address in `email` and has no field for a display name.
+        def recipient_email
+          address_list(@options.to)&.map { |recipient| recipient["email"] }&.join(", ")
         end
 
         def data_variables = @context_options.compact
