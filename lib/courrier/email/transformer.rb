@@ -19,7 +19,7 @@ module Courrier
 
       private
 
-      BLOCK_ELEMENTS = %w[p div h1 h2 h3 h4 h5 h6 pre blockquote li]
+      BLOCK_ELEMENTS = %w[p div h1 h2 h3 h4 h5 h6 pre blockquote li br tr]
 
       def remove_unwanted_elements(html) = html.tap { it.css("script, style").remove }
 

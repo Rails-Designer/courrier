@@ -50,6 +50,22 @@ class TransformerTest < Minitest::Test
     assert_equal "First\nSecond", transform(html)
   end
 
+  def test_preserves_line_breaks_for_br_tags
+    html = <<~HTML
+      <p>First<br>Second<br/>Third</p>
+    HTML
+
+    assert_equal "First\nSecond\nThird", transform(html)
+  end
+
+  def test_preserves_line_breaks_for_table_rows
+    html = <<~HTML
+      <table><tr><td>First</td></tr><tr><td>Second</td></tr></table>
+    HTML
+
+    assert_equal "First\nSecond", transform(html)
+  end
+
   def test_clean_up
     html = <<~HTML
       <div>  Multiple   spaces  </div>
