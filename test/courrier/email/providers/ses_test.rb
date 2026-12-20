@@ -38,6 +38,14 @@ module Courrier::Email::Providers
       )
     end
 
+    def test_omits_empty_body_parts
+      html_only = Courrier::Email::Options.new(from: "devs@railsdesigner.com", to: "to@railsdesigner.com", html: "<p>Hi</p>")
+      text_only = Courrier::Email::Options.new(from: "devs@railsdesigner.com", to: "to@railsdesigner.com", text: "Hi")
+
+      assert_equal ["Html"], Ses.new(api_key: "k", options: html_only).body.dig("Content", "Simple", "Body").keys
+      assert_equal ["Text"], Ses.new(api_key: "k", options: text_only).body.dig("Content", "Simple", "Body").keys
+    end
+
     def test_splits_a_comma_separated_recipient_string
       email = TestEmail.new(from: "devs@railsdesigner.com", to: "a@railsdesigner.com, b@railsdesigner.com, c@railsdesigner.com")
 

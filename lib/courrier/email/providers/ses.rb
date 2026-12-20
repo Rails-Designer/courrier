@@ -41,7 +41,7 @@ module Courrier
                 "Body" => {
                   "Text" => {"Data" => @options.text},
                   "Html" => {"Data" => @options.html}
-                }.compact
+                }.reject { |_, part| part["Data"].to_s.empty? }
               }
             }
           }.compact

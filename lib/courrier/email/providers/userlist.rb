@@ -26,11 +26,14 @@ module Courrier
         end
 
         def body_document
-          if @options.html && @options.text
+          html = !@options.html.to_s.empty?
+          text = !@options.text.to_s.empty?
+
+          if html && text
             multipart_document
-          elsif @options.html
+          elsif html
             html_document
-          elsif @options.text
+          elsif text
             text_document
           end
         end
