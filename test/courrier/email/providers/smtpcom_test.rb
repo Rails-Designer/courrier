@@ -47,6 +47,14 @@ module Courrier::Email::Providers
       refute_includes body["originator"].keys, "reply_to"
     end
 
+    def test_omits_empty_body_parts
+      html_only = Courrier::Email::Options.new(from: "devs@railsdesigner.com", to: "first@example.com", html: "<p>Hi</p>")
+      text_only = Courrier::Email::Options.new(from: "devs@railsdesigner.com", to: "first@example.com", text: "Hi")
+
+      assert_equal ["text/html"], provider_for_options(html_only).body.dig("body", "parts").map { it["type"] }
+      assert_equal ["text/plain"], provider_for_options(text_only).body.dig("body", "parts").map { it["type"] }
+    end
+
     def test_requires_a_channel
       provider = Smtpcom.new(
         api_key: "test_key",
@@ -120,11 +128,13 @@ module Courrier::Email::Providers
 
     private
 
-    def provider_for(email)
+    def provider_for(email) = provider_for_options(email.options)
+
+    def provider_for_options(options)
       provider_options = Courrier::Configuration::ProviderConfig.new
       provider_options.channel = "test_channel"
 
-      Smtpcom.new(api_key: "test_key", options: email.options, provider_options: provider_options)
+      Smtpcom.new(api_key: "test_key", options: options, provider_options: provider_options)
     end
   end
 end

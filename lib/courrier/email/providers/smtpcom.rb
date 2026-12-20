@@ -40,7 +40,7 @@ module Courrier
         end
 
         def part(type, content)
-          return unless content
+          return if content.to_s.empty?
 
           {
             "type" => type,
